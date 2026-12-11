@@ -36,6 +36,7 @@ Python only. Run from the repository root; outputs go to `results/`. Units are e
 | Fig. 2, Sect. 3.3, App. A | `python3 exit_exact_grid.py`, `python3 exit_residuals.py`, `python3 exit_residuals_fit.py`, `python3 exit_table_test.py` |
 | Sect. 3.3, exit law with anisotropic scattering | `python3 test_exit_slab.py` (8 cases; `mcfost/slurm/exit_slab.sbatch` runs them as an array job) |
 | Table 2, Sects. 3.4, 4.2 | `python3 test_slab_hybrid.py`, `python3 test_slab_grey_isolate.py` |
+| Sect. 5.2, sign of the chaining error | `python3 test_slab_hybrid.py 100000 --irradiated` (mid-plane source vs slab irradiated on both faces) |
 | Table 3, Sects. 3.5, 4.3 | `python3 test_slab_bw_afterabs.py`, `python3 test_isotropic_control.py`, `MRW_HG_G=0.95 python3 test_dust_variants.py`, `python3 test_kernel_clone.py` |
 | Fig. 3, Table C.1, Sect. 4.4 | `python3 test_slab_cutoff.py live`, `MRW_TEMPS=1250 MRW_TAG=_1250 python3 test_slab_cutoff.py live`, `python3 test_slab_cutoff.py fixed` |
 | Table B.1, Sect. 3.6 | `python3 test_z0_cutoff.py`, `python3 test_leak_position.py` |

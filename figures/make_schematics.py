@@ -114,7 +114,7 @@ def panel_grey(ax):
     ax.annotate("", xy=(W + 0.18, 0.5), xytext=(W + 0.18, 1.5),
                 arrowprops=dict(arrowstyle="<->", lw=0.5, color=INK, shrinkA=0, shrinkB=0))
     ax.text(W + 0.28, 1.0, "20 m.f.p.", fontsize=6.5, va="center")
-    ax.text(W / 2, -half - 0.15, "5 cells, grey,\nconservative isotropic\nscattering", fontsize=6.5,
+    ax.text(W / 2, -half - 0.15, "5 cells, grey,\nisotropic\nscattering", fontsize=6.5,
             ha="center", va="top")
     ax.set_xlim(-0.4, 4.0)
     ax.set_ylim(-half - 1.2, half + 0.95)
@@ -162,13 +162,13 @@ def panel_start(ax):
     ax.plot(rm * np.cos(th), rm * np.sin(th), color=BLUE, ls=(0, (3, 2)), lw=1.0, zorder=2)
     ax.add_patch(Circle((0, 0), R, fill=False, lw=1.0, color=INK, zorder=3))
     # incoming flight, scattering at the centre (open circle), forward-scattered direction
-    arrow(ax, (-0.55, 1.75), (-0.06, 0.1), color=GREY, lw=0.8, ms=6)
+    arrow(ax, (-0.32, 1.75), (-0.03, 0.1), color=GREY, lw=0.8, ms=6)
     ax.plot(0, 0, "o", ms=3.5, mfc="white", mec=INK, mew=0.7, zorder=5)
-    arrow(ax, (0, 0), (0.15, -0.62), color=INK, lw=1.0, ms=6, z=4)
+    arrow(ax, (0, 0), (0, -0.62), color=INK, lw=1.0, ms=6, z=4)   # along the lobe and the net flux
     # net flux of the irradiated slab
     arrow(ax, (1.95, 1.2), (1.95, 0.2), color=ORANGE, lw=1.6, ms=8)
     ax.text(2.05, 0.7, "net\nflux", color=ORANGE, fontsize=6.3, va="center", ha="left")
-    ax.text(-0.5, 1.82, "forward scattering", fontsize=6.3, color=GREY, ha="center", va="bottom")
+    ax.text(-0.32, 1.82, "forward scattering", fontsize=6.3, color=GREY, ha="center", va="bottom")
     ax.text(0.0, -2.05, "exact: exit points along\nthe direction of the packet", color=ORANGE,
             fontsize=6.3, ha="center", va="top")
     ax.text(0.0, -2.65, "MRW: isotropic exit point,\nnet flux erased", color=BLUE, fontsize=6.3,

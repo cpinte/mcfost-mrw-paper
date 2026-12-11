@@ -21,13 +21,18 @@ Variants:
   z0_first  z0 only on the first step of a chain
 
 Usage: python3 test_slab_hybrid.py [n_packets]   (writes results/slab_hybrid.txt)
+       python3 test_slab_hybrid.py [n_packets] --irradiated   (writes results/slab_hybrid_irradiated.txt)
+  --irradiated: slab irradiated on both faces instead of the mid-plane source, chained and unchained
+  steps with z0 = 0.7104 and the Eddington exit, mean of seeds 11 and 12: the sign of the chaining error
+  follows the direction of the net flux (paper Sect. 5.2).
 """
 import os
 import sys
 import numpy as np
 from exact_walk import exact_walk, mrw_path, Z0_HOPF, _P, _y
 
-n_pkt = int(sys.argv[1]) if len(sys.argv) > 1 else 40000
+_args = [a for a in sys.argv[1:] if not a.startswith("--")]
+n_pkt = int(_args[0]) if _args else 40000
 DZ, NCELL = 20.0, 5          # cell thickness [mfp], number of cells (odd: source at cell centre)
 HALF = 0.5 * DZ * NCELL
 N_MIN = 3
@@ -154,7 +159,31 @@ def run(gamma=None, z0=0.0, exit="eddington", chain=True, z0_first=False, n=n_pk
     return dep / n, n_mrw / n, n_col / n
 
 
-if __name__ == "__main__":
+def irradiated():
+    """Chained vs unchained steps (z0 = 0.7104, Eddington exit) with the mid-plane source and in the slab
+    irradiated on both faces: path ratio to exact transport, mean of seeds 11 and 12."""
+    os.makedirs("results", exist_ok=True)
+    with open("results/slab_hybrid_irradiated.txt", "w") as out:
+        def log(s=""):
+            print(s, flush=True)
+            out.write(s + "\n")
+        log(f"# Slab of {NCELL} cells of {DZ:g} mfp, {n_pkt} packets per seed, seeds 11 and 12, n_min = {N_MIN};"
+            " z0 = 0.7104, Eddington exit")
+        log("# path ratio to exact transport (same seeds) - 1 [%]: total, centre cell, edge cell")
+        log(f"{'source':>8} {'gamma':>5} {'chain':>6} {'total':>7} {'centre':>7} {'edge':>7}")
+        for src in ("centre", "surface"):
+            ref = np.mean([run(None, n=n_pkt, seed=s, source=src)[0] for s in (11, 12)], axis=0)
+            for gamma in (2.0, 5.0):
+                for chain in (True, False):
+                    dep = np.mean([run(gamma, z0=Z0_HOPF, exit="eddington", chain=chain, n=n_pkt, seed=s,
+                                       source=src)[0] for s in (11, 12)], axis=0)
+                    log(f"{src:>8} {gamma:5g} {str(chain):>6} {100 * (dep.sum() / ref.sum() - 1):+7.2f} "
+                        f"{100 * (dep[NCELL // 2] / ref[NCELL // 2] - 1):+7.2f} {100 * (dep[0] / ref[0] - 1):+7.2f}")
+
+
+if __name__ == "__main__" and "--irradiated" in sys.argv:
+    irradiated()
+elif __name__ == "__main__":
     os.makedirs("results", exist_ok=True)
     out = open("results/slab_hybrid.txt", "w")
 
