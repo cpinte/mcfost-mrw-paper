@@ -1,0 +1,13 @@
+# label tau seed binary(new|old) images(0|1) options  (slurm array index = line number among non-comment lines)
+# tau 1e6, 1e9 packets (p1e6_N1e9.para), 2D PDA, dark-zone threshold 5000
+# (binary v2026.12.0). Same node type and threads (32) as runs_nodark_c5.txt: the
+# reference is ndc_std (pure MC without dark zone, 73.5 h). Temperature.fits.gz holds the PDA temperatures.
+# 1-5: final MRW (frequency cutoff, gamma 5) + 2D PDA, threshold 5000
+ndc5_dc5abs 1e6_N1e9 1 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+ndc5_dc5abs 1e6_N1e9 2 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+ndc5_dc5abs 1e6_N1e9 3 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+ndc5_dc5abs 1e6_N1e9 4 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+ndc5_dc5abs 1e6_N1e9 5 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+# 6-7: standard MC + 2D PDA, threshold 5000
+ndc5_dstd 1e6_N1e9 1 new 0 -no_mrw -tau_dark_zone_eq_th 5000
+ndc5_dstd 1e6_N1e9 2 new 0 -no_mrw -tau_dark_zone_eq_th 5000

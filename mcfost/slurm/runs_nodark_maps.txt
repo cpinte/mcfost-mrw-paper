@@ -1,0 +1,21 @@
+# label tau seed binary(new|old) images(0|1) options  (slurm array index = line number among non-comment lines)
+# Fig. maps, top row (10/12/2026): MRW variants without dark zone at tau 1e6, 1.28e9 packets (p1e6_N1e9.para), as
+# runs_nodark_c5.txt (reference ndc_std, final scheme ndc_c5abs). new: main abda0a13; old: 0bde51cc.
+# 1-5: original MRW, gamma 2
+ndc_g2min 1e6_N1e9 1 old 0 -mrw 2 -no_diff_approx
+ndc_g2min 1e6_N1e9 2 old 0 -mrw 2 -no_diff_approx
+ndc_g2min 1e6_N1e9 3 old 0 -mrw 2 -no_diff_approx
+ndc_g2min 1e6_N1e9 4 old 0 -mrw 2 -no_diff_approx
+ndc_g2min 1e6_N1e9 5 old 0 -mrw 2 -no_diff_approx
+# 6-10: z0 and exit law, walks not chained (after any interaction), no cutoff, gamma 2
+ndc_g2scattE 1e6_N1e9 1 new 0 -mrw 2 -mrw_after_scatt -mrw_no_cutoff -no_diff_approx
+ndc_g2scattE 1e6_N1e9 2 new 0 -mrw 2 -mrw_after_scatt -mrw_no_cutoff -no_diff_approx
+ndc_g2scattE 1e6_N1e9 3 new 0 -mrw 2 -mrw_after_scatt -mrw_no_cutoff -no_diff_approx
+ndc_g2scattE 1e6_N1e9 4 new 0 -mrw 2 -mrw_after_scatt -mrw_no_cutoff -no_diff_approx
+ndc_g2scattE 1e6_N1e9 5 new 0 -mrw 2 -mrw_after_scatt -mrw_no_cutoff -no_diff_approx
+# 11-15: walks after an absorption only, no cutoff, gamma 2
+ndc_g2absE 1e6_N1e9 1 new 0 -mrw 2 -mrw_no_cutoff -no_diff_approx
+ndc_g2absE 1e6_N1e9 2 new 0 -mrw 2 -mrw_no_cutoff -no_diff_approx
+ndc_g2absE 1e6_N1e9 3 new 0 -mrw 2 -mrw_no_cutoff -no_diff_approx
+ndc_g2absE 1e6_N1e9 4 new 0 -mrw 2 -mrw_no_cutoff -no_diff_approx
+ndc_g2absE 1e6_N1e9 5 new 0 -mrw 2 -mrw_no_cutoff -no_diff_approx

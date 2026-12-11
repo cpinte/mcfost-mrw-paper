@@ -1,0 +1,18 @@
+# label tau seed binary(new|old) images(0|1) options
+# 10/12/2026: 4 more final-scheme runs (c5abs) at dark-zone threshold 5000 on the half and double grids (Table res); new: main abda0a13
+c5absZ5 1e6_r05 3 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e6_r05 4 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e6_r05 5 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e6_r05 6 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e9_r05 3 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e9_r05 4 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e9_r05 5 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e9_r05 6 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e9_r2 3 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e9_r2 4 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e9_r2 5 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e9_r2 6 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e6_r2 5 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e6_r2 6 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e6_r2 7 new 0 -mrw 5 -tau_dark_zone_eq_th 5000
+c5absZ5 1e6_r2 8 new 0 -mrw 5 -tau_dark_zone_eq_th 5000

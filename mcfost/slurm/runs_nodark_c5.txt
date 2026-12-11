@@ -1,0 +1,15 @@
+# label tau seed binary(new|old) images(0|1) options  (slurm array index = line number among non-comment lines)
+# tau 1e6, 1e9 packets (p1e6_N1e9.para), binary v2026.12.0. All on the same node
+# type with the same number of threads: the run times give the speed-up of each scheme against pure MC.
+# 1-5: pure MC without dark zone (reference down to the mid-plane, about 2700-3100 h CPU each)
+# 6-10: final MRW (frequency cutoff, gamma 5) without dark zone
+ndc_std 1e6_N1e9 1 new 0 -no_mrw -no_diff_approx
+ndc_std 1e6_N1e9 2 new 0 -no_mrw -no_diff_approx
+ndc_std 1e6_N1e9 3 new 0 -no_mrw -no_diff_approx
+ndc_std 1e6_N1e9 4 new 0 -no_mrw -no_diff_approx
+ndc_std 1e6_N1e9 5 new 0 -no_mrw -no_diff_approx
+ndc_c5abs 1e6_N1e9 1 new 0 -mrw 5 -no_diff_approx
+ndc_c5abs 1e6_N1e9 2 new 0 -mrw 5 -no_diff_approx
+ndc_c5abs 1e6_N1e9 3 new 0 -mrw 5 -no_diff_approx
+ndc_c5abs 1e6_N1e9 4 new 0 -mrw 5 -no_diff_approx
+ndc_c5abs 1e6_N1e9 5 new 0 -mrw 5 -no_diff_approx
